@@ -1,0 +1,16 @@
+name: Feature / Tweak Request
+description: Propose a new Windows 11 optimization tweak, cleaner target, or hub feature
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature or Tweak Description
+      description: Explain what you want added and why it helps Windows 11 users.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Registry / System Path & Rollback Plan (if applicable)
+      description: Every tweak in AetherWin must be safely reversible.

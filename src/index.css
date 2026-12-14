@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI Variable Text", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Serene Alabaster ("Duru") Surface System */
+  --bg-canvas: #f6f6f3;
+  --bg-sidebar: #efefeb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f1ed;
+  --bg-hover: #e8e8e2;
+
+  --border-hairline: #e4e4de;
+  --border-strong: #d1d1c8;
+
+  --text-primary: #141517;
+  --text-secondary: #5c6068;
+  --text-muted: #8c9099;
+
+  --btn-primary-bg: #141517;
+  --btn-primary-hover: #26282c;
+  --btn-primary-fg: #ffffff;
+
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --accent-border: rgba(37, 99, 235, 0.24);
+
+  --ok: #15803d;
+  --ok-soft: rgba(21, 128, 61, 0.09);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.1);
+  --danger: #be123c;
+  --danger-soft: rgba(190, 18, 60, 0.09);
+
+  --card-shadow: 0 1px 2px rgba(20, 21, 23, 0.04), 0 4px 14px -6px rgba(20, 21, 23, 0.05);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Calm Matte Obsidian Graphite Surface System (Zero Neon Blobs) */
+  --bg-canvas: #0e0f11;
+  --bg-sidebar: #121316;
+  --bg-surface: #16171b;
+  --bg-subtle: #1d1f24;
+  --bg-hover: #25282f;
+
+  --border-hairline: #25272d;
+  --border-strong: #343841;
+
+  --text-primary: #f3f4f6;
+  --text-secondary: #989da8;
+  --text-muted: #666c78;
+
+  --btn-primary-bg: #f3f4f6;
+  --btn-primary-hover: #e2e4e9;
+  --btn-primary-fg: #111215;
+
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --accent-border: rgba(96, 165, 250, 0.3);
+
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.12);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.12);
+
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--card-shadow);
+}
+
+.surface-card-interactive {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--card-shadow);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-strong);
+}
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  transition: background-color 140ms ease, transform 120ms ease, opacity 140ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
