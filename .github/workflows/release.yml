@@ -1,0 +1,54 @@
+name: Release Windows Installer (.exe & .msi)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build Tauri Windows Release (.exe / .msi) & Publish GitHub Release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name == 'main' && 'v1.2.1' || github.ref_name }}
+          releaseName: "AetherWin ${{ github.ref_name }}"
+          releaseBody: |
+            ## AetherWin — Windows 11 Optimization & Background Coordination Hub
+            - **NSIS Setup (`*_x64-setup.exe`):** Standard Windows 11 installer (Recommended)
+            - **MSI Package (`*_x64_en-US.msi`):** Enterprise / MSI installer
+          releaseDraft: false
+          prerelease: false
+
+      - name: Upload standalone portable AetherWin.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AetherWin-Portable-Windows11-x64
+          path: src-tauri/target/release/aetherwin.exe
